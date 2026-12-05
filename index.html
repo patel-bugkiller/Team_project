@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Project — Games Hub</title>
+  <style>
+    :root {
+      --bg: #061320;
+      --card: #0c2136;
+      --border: rgba(56, 189, 248, 0.3);
+      --accent: #38bdf8;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      background: radial-gradient(circle at 50% 30%, #0e2f4f 0%, var(--bg) 100%);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    main {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .tag {
+      font-family: "Consolas", monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      margin-bottom: 0.5rem;
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 1.25rem;
+    }
+
+    .play {
+      font-family: "Consolas", monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>GAMES</h1>
+    <p class="subtitle">Select a game to launch</p>
+
+    <div class="grid">
+      <a class="card" href="https://patel-bugkiller.github.io/G0385-Coding-Blocks/">
+        <div>
+          <div class="tag">G0385</div>
+          <h2>Coding Blocks</h2>
+          <p>Interactive coding blocks game.</p>
+        </div>
+        <span class="play">PLAY NOW &rarr;</span>
+      </a>
+
+      <a class="card" href="https://patel-bugkiller.github.io/G0574-Rival-Copy/">
+        <div>
+          <div class="tag">G0574</div>
+          <h2>Rival Copy</h2>
+          <p>Play Rival Copy.</p>
+        </div>
+        <span class="play">PLAY NOW &rarr;</span>
+      </a>
+
+      <a class="card" href="https://patel-bugkiller.github.io/G0611-fleet-logistics/">
+        <div>
+          <div class="tag">G0611</div>
+          <h2>Fleet Logistics</h2>
+          <p>2D naval strategy game with fuel management, route planning, and moving blockers.</p>
+        </div>
+        <span class="play">PLAY NOW &rarr;</span>
+      </a>
+    </div>
+  </main>
+</body>
+
+</html>

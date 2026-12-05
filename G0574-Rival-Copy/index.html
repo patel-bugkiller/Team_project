@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0574: Rival Copy</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top HUD Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-badge">G0574</span>
+        <h1 class="game-title">RIVAL COPY</h1>
+      </div>
+
+      <div class="hud-stats" aria-label="Race telemetry">
+        <div class="stat-pill">
+          <span class="stat-label">SCORE</span>
+          <span id="hud-score" class="stat-value">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">TIMER</span>
+          <span id="hud-timer" class="stat-value">00:00</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">RIVAL</span>
+          <span id="hud-rival" class="stat-value status-standby">STANDBY</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">RECORDER</span>
+          <span id="hud-recorder" class="stat-value status-idle">IDLE</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-play" class="btn btn-primary" type="button">Play</button>
+        <button id="btn-restart" class="btn btn-secondary" type="button">Restart</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left Sidebar: Level Selection & Instructions -->
+      <aside class="sidebar">
+        <section class="panel" aria-labelledby="levels-heading">
+          <h2 id="levels-heading" class="panel-title">Select Track</h2>
+          <div id="level-list" class="level-list">
+            <button class="level-btn active" data-level="1" type="button">
+              <span class="level-num">01</span>
+              <span class="level-info">
+                <strong>Neon Circuit</strong>
+                <small>Open oval track</small>
+              </span>
+            </button>
+            <button class="level-btn" data-level="2" type="button">
+              <span class="level-num">02</span>
+              <span class="level-info">
+                <strong>Cyber Chicane</strong>
+                <small>Technical barriers</small>
+              </span>
+            </button>
+            <button class="level-btn" data-level="3" type="button">
+              <span class="level-num">03</span>
+              <span class="level-info">
+                <strong>Apex Gauntlet</strong>
+                <small>Tighter chicanes</small>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="instructions-heading">
+          <h2 id="instructions-heading" class="panel-title">Controls &amp; Rules</h2>
+          <ul class="controls-list">
+            <li><kbd>W</kbd> / <kbd>↑</kbd> <span>Accelerate</span></li>
+            <li><kbd>S</kbd> / <kbd>↓</kbd> <span>Brake / Reverse</span></li>
+            <li><kbd>A</kbd> / <kbd>←</kbd> <span>Steer Left</span></li>
+            <li><kbd>D</kbd> / <kbd>→</kbd> <span>Steer Right</span></li>
+          </ul>
+          <p class="rules-note">
+            Drive the arena while your route is recorded. In the next phase, the AI Rival will copy and replay your exact path.
+          </p>
+        </section>
+      </aside>
+
+      <!-- Center: Main HTML5 Canvas Arena -->
+      <section class="arena-section" aria-label="Racing Arena">
+        <div class="canvas-wrapper">
+          <canvas id="game-canvas" width="800" height="520"></canvas>
+          <div id="state-banner" class="state-banner state-ready">
+            <span id="state-text">READY — Press Play to start</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Scripts loaded in dependency order for file:// compatibility -->
+  <script defer src="js/game/GameState.js"></script>
+  <script defer src="js/engine/GameLoop.js"></script>
+  <script defer src="js/engine/Input.js"></script>
+  <script defer src="js/engine/Collision.js"></script>
+  <script defer src="js/engine/Renderer.js"></script>
+  <script defer src="js/entities/PlayerCar.js"></script>
+  <script defer src="js/entities/RivalCar.js"></script>
+  <script defer src="js/mechanics/RouteRecorder.js"></script>
+  <script defer src="js/mechanics/RouteReplay.js"></script>
+  <script defer src="js/levels/Level1.js"></script>
+  <script defer src="js/levels/Level2.js"></script>
+  <script defer src="js/levels/Level3.js"></script>
+  <script defer src="js/game/LevelManager.js"></script>
+  <script defer src="js/ui/HUD.js"></script>
+  <script defer src="js/ui/UIManager.js"></script>
+  <script defer src="js/game/Game.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

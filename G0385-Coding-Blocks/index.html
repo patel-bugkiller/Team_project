@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0385: Coding Blocks</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header / HUD -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-badge">G0385</span>
+        <h1 class="game-title">CODING BLOCKS</h1>
+      </div>
+
+      <div class="hud-stats" aria-label="Game status">
+        <div class="stat-pill">
+          <span class="stat-label">LEVEL</span>
+          <span id="hud-level" class="stat-value">1</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">SCORE</span>
+          <span id="hud-score" class="stat-value">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">TIME</span>
+          <span id="hud-timer" class="stat-value">00:00</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-play" class="btn btn-primary" type="button">Play</button>
+        <button id="btn-next-level" class="btn btn-success hidden" type="button">Next Level</button>
+        <button id="btn-restart" class="btn btn-secondary" type="button">Restart</button>
+        <button id="btn-mute" class="btn btn-secondary" type="button" title="Toggle sound">Sound: On</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left Sidebar: Level Selection & Instructions -->
+      <aside class="sidebar">
+        <section class="panel level-panel" aria-labelledby="levels-heading">
+          <h2 id="levels-heading" class="panel-title">Select Level</h2>
+          <div id="level-list" class="level-list">
+            <button class="level-btn active" data-level="1" type="button">
+              <span class="level-num">01</span>
+              <span class="level-info">
+                <strong>First Steps</strong>
+                <small>Straight path to goal</small>
+              </span>
+            </button>
+            <button class="level-btn" data-level="2" type="button">
+              <span class="level-num">02</span>
+              <span class="level-info">
+                <strong>Corner Turn</strong>
+                <small>Navigate around obstacles</small>
+              </span>
+            </button>
+            <button class="level-btn" data-level="3" type="button">
+              <span class="level-num">03</span>
+              <span class="level-info">
+                <strong>Looping Corridor</strong>
+                <small>Use Repeat ×2 efficiently</small>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel instructions-panel" aria-labelledby="instructions-heading">
+          <h2 id="instructions-heading" class="panel-title">How to Play</h2>
+          <ol class="instructions-list">
+            <li>Choose a level from the selector above.</li>
+            <li>Arrange programming blocks in the sequence tray.</li>
+            <li>Press <strong>Play</strong> to execute your robot's program.</li>
+            <li>Guide the robot to the glowing goal tile.</li>
+          </ol>
+        </section>
+      </aside>
+
+      <!-- Center: Main Game Canvas -->
+      <section class="arena-section" aria-label="Game Arena">
+        <div class="canvas-wrapper">
+          <canvas id="game-canvas" width="640" height="480"></canvas>
+          <div id="state-banner" class="state-banner">
+            <span id="state-text">Ready — Press Play to start</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Sidebar: Programming Blocks Interface -->
+      <aside class="blocks-panel panel" aria-labelledby="blocks-heading">
+        <h2 id="blocks-heading" class="panel-title">Logic Blocks</h2>
+        <p class="panel-subtitle">Click a block to add it</p>
+        <div id="block-palette" class="block-palette">
+          <button class="code-block block-move" data-type="MOVE" type="button">
+            <span class="block-icon">▲</span>
+            <span>Move Forward</span>
+          </button>
+          <button class="code-block block-turn" data-type="TURN_LEFT" type="button">
+            <span class="block-icon">↺</span>
+            <span>Turn Left</span>
+          </button>
+          <button class="code-block block-turn" data-type="TURN_RIGHT" type="button">
+            <span class="block-icon">↻</span>
+            <span>Turn Right</span>
+          </button>
+          <button class="code-block block-loop" data-type="REPEAT_2" type="button">
+            <span class="block-icon">⟳</span>
+            <span>Repeat ×2 (Next)</span>
+          </button>
+        </div>
+
+        <div class="program-tray">
+          <div class="tray-header">
+            <h3 class="tray-title">Program Sequence</h3>
+            <button id="btn-clear-program" class="btn-clear" type="button">Clear</button>
+          </div>
+          <div id="program-slots" class="program-slots">
+            <div class="slot-placeholder">Click blocks above to build your program</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Scripts loaded in dependency order for file:// compatibility -->
+  <script defer src="js/game/GameState.js"></script>
+  <script defer src="js/engine/Input.js"></script>
+  <script defer src="js/engine/Sound.js"></script>
+  <script defer src="js/engine/Collision.js"></script>
+  <script defer src="js/engine/Renderer.js"></script>
+  <script defer src="js/entities/Robot.js"></script>
+  <script defer src="js/levels/Level1.js"></script>
+  <script defer src="js/levels/Level2.js"></script>
+  <script defer src="js/levels/Level3.js"></script>
+  <script defer src="js/game/LevelManager.js"></script>
+  <script defer src="js/ui/HUD.js"></script>
+  <script defer src="js/ui/UIManager.js"></script>
+  <script defer src="js/game/Game.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

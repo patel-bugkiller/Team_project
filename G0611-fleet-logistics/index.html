@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fleet Logistics (G0611)</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Tactical HUD -->
+    <header id="game-hud" class="hud hidden" aria-label="Mission Telemetry">
+      <div class="hud-brand">
+        <span class="hud-badge">G0611</span>
+        <span class="hud-title">FLEET LOGISTICS</span>
+      </div>
+
+      <div class="hud-metrics">
+        <div class="hud-item">
+          <span class="hud-label">LEVEL</span>
+          <span id="hud-level" class="hud-value">01</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">AVAILABLE FLEET</span>
+          <span id="hud-fleet" class="hud-value">4 SHIPS</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">FUEL</span>
+          <span id="hud-fuel" class="hud-value">100%</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">DELIVERIES</span>
+          <span id="hud-deliveries" class="hud-value">0 / 3</span>
+        </div>
+        <div id="hud-timer-item" class="hud-item hidden">
+          <span class="hud-label">TIME</span>
+          <span id="hud-timer" class="hud-value">45.0s</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">MISSION STATUS</span>
+          <span id="hud-status" class="hud-value status-standby">STANDBY</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">SCORE</span>
+          <span id="hud-score" class="hud-value">0000</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Viewport -->
+    <main class="viewport">
+      <canvas id="game-canvas" aria-label="Naval Operations Map"></canvas>
+
+      <!-- Training Instruction Banner -->
+      <div id="training-hint" class="training-hint hidden" role="status">
+        STEP 1: Click an available ship to select it.
+      </div>
+
+      <!-- Main Menu Overlay -->
+      <section id="main-menu" class="menu-overlay" aria-labelledby="menu-title">
+        <div class="menu-card">
+          <p class="menu-kicker">NAVAL COMMAND // SECTOR G0611</p>
+          <h1 id="menu-title" class="menu-title">FLEET LOGISTICS</h1>
+          <p class="menu-subtitle">
+            Coordinate maritime supply routes, manage fuel reserves, and deploy
+            your fleet across contested island chains.
+          </p>
+          <div class="menu-actions">
+            <button id="start-mission-btn" class="btn-primary" type="button">
+              START MISSION
+            </button>
+          </div>
+          <p class="menu-footer">PHASE 3 // LEVEL 1 TRAINING READY</p>
+        </div>
+      </section>
+
+      <!-- Mission Briefing / Victory / Failure Modal -->
+      <section id="mission-modal" class="menu-overlay hidden" aria-labelledby="modal-title">
+        <div class="menu-card">
+          <p id="modal-kicker" class="menu-kicker">MISSION BRIEFING</p>
+          <h2 id="modal-title" class="menu-title modal-title">LEVEL 01</h2>
+          <p id="modal-body" class="menu-subtitle"></p>
+          <div id="modal-actions" class="menu-actions modal-actions"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script defer src="js/Levels.js"></script>
+  <script defer src="js/World.js"></script>
+  <script defer src="js/Ship.js"></script>
+  <script defer src="js/UI.js"></script>
+  <script defer src="js/Game.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
